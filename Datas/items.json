@@ -1,0 +1,4 @@
+[
+  { "id": 1001, "nameKey": "item.apple", "maxStack": 99 },
+  { "id": 1002, "nameKey": "item.pear", "maxStack": 20 }
+]

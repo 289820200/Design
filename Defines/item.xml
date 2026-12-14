@@ -1,0 +1,8 @@
+<module name="item">
+  <bean name="Item">
+    <var name="id" type="int"/>
+    <var name="nameKey" type="string"/>
+    <var name="maxStack" type="int#range=[1,9999]"/>
+  </bean>
+  <table name="TbItem" value="Item" index="id" input="*@items.json"/>
+</module>
