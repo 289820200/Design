@@ -1,0 +1,22 @@
+<module name="">
+    <enum name="ItemQuality" comment="道具品质">
+        <var name="Common" value="0" comment="普通"/>
+        <var name="Rare" value="1" comment="稀有"/>
+        <var name="Epic" value="2" comment="史诗"/>
+    </enum>
+
+    <bean name="GlobalConfig" comment="全局核心配置">
+        <var name="configVersion" type="int" comment="配置版本号"/>
+        <var name="defaultLanguage" type="string" comment="默认语言代码"/>
+    </bean>
+
+    <bean name="ItemConfig" comment="道具配置">
+        <var name="id" type="int" comment="道具 ID"/>
+        <var name="nameKey" type="string" comment="名称本地化 Key"/>
+        <var name="quality" type="ItemQuality" comment="品质"/>
+        <var name="maxStack" type="int" comment="最大堆叠数"/>
+    </bean>
+
+    <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="global_config.json" comment="全局核心配置表"/>
+    <table name="TbItem" value="ItemConfig" mode="map" index="id" input="*@item.json" comment="道具表"/>
+</module>

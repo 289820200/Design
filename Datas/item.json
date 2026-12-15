@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1001,
+    "nameKey": "item.1001.name",
+    "quality": "Common",
+    "maxStack": 99
+  },
+  {
+    "id": 1002,
+    "nameKey": "item.1002.name",
+    "quality": "Epic",
+    "maxStack": 1
+  }
+]
