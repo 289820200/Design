@@ -1,0 +1,69 @@
+using Luban;
+
+{{namespace_with_grace_begin __namespace}}
+public partial class {{__name}}
+{
+    {{~for table in __tables ~}}
+    public {{table.full_name}} {{format_property_name __code_style table.name}} {get; private set; }
+    {{~end~}}
+
+    public {{__name}}()
+    {
+    }
+
+    public void LoadRegular(System.Func<string, ByteBuf> loader)
+    {
+        {{~for table in __tables ~}}
+        {{~if !gf_is_lazy_offset table ~}}
+        {{format_property_name __code_style table.name}} = new {{table.full_name}}(loader("{{table.output_data_file}}"));
+        {{~end~}}
+        {{~end~}}
+        ResolveRef();
+    }
+
+    public void ResolveRef()
+    {
+        {{~for table in __tables ~}}
+        {{~if !gf_is_lazy_offset table ~}}
+        {{format_property_name __code_style table.name}}?.ResolveRef(this);
+        {{~end~}}
+        {{~end~}}
+    }
+}
+
+public static class GfTableLoadSpec
+{
+    public readonly struct Entry
+    {
+        public readonly string Name;
+        public readonly string DataFile;
+        public readonly string Tier;
+        public readonly string Group;
+        public readonly bool LazyOffset;
+        public readonly int Lru;
+        public readonly string KeyKind;
+        public readonly bool L10n;
+        public readonly string Lang;
+
+        public Entry(string name, string dataFile, string tier, string group, bool lazyOffset, int lru, string keyKind, bool l10n, string lang)
+        {
+            Name = name;
+            DataFile = dataFile;
+            Tier = tier;
+            Group = group;
+            LazyOffset = lazyOffset;
+            Lru = lru;
+            KeyKind = keyKind;
+            L10n = l10n;
+            Lang = lang;
+        }
+    }
+
+    public static readonly Entry[] Tables = new Entry[]
+    {
+        {{~for table in __tables ~}}
+        new Entry("{{table.name}}", "{{table.output_data_file}}", "{{gf_table_tier table}}", "{{gf_table_group table}}", {{if gf_is_lazy_offset table}}true{{else}}false{{end}}, {{gf_lru_capacity table}}, "{{gf_key_kind table}}", {{if gf_is_l10n table}}true{{else}}false{{end}}, "{{gf_l10n_lang table}}"),
+        {{~end~}}
+    };
+}
+{{namespace_with_grace_end __namespace}}

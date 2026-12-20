@@ -1,0 +1,9 @@
+.cache/
+.out/
+Scripts/__pycache__/
+Tests/bin/
+Tests/obj/
+Tests/Readback/bin/
+Tests/Readback/obj/
+Tools/Luban.GameFramework/bin/
+Tools/Luban.GameFramework/obj/

@@ -17,6 +17,6 @@
         <var name="maxStack" type="int" comment="最大堆叠数"/>
     </bean>
 
-    <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="global_config.json" comment="全局核心配置表"/>
-    <table name="TbItem" value="ItemConfig" mode="map" index="id" input="*@item.json" comment="道具表"/>
+    <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="global_config.json" tags="tier=core" comment="全局核心配置表"/>
+    <table name="TbItem" value="ItemConfig" mode="map" index="id" input="*@item.json" tags="tier=game" comment="道具表"/>
 </module>

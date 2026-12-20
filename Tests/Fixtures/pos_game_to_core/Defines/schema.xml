@@ -1,0 +1,9 @@
+<module name="">
+    <bean name="CoreItem"><var name="id" type="int"/></bean>
+    <bean name="GamePack">
+        <var name="id" type="int"/>
+        <var name="itemId" type="int#ref=TbCoreItem"/>
+    </bean>
+    <table name="TbCoreItem" value="CoreItem" mode="map" index="id" input="*@core_item.json" tags="tier=core"/>
+    <table name="TbGamePack" value="GamePack" mode="map" index="id" input="*@game_pack.json" tags="tier=game"/>
+</module>

@@ -1,0 +1,7 @@
+<module name="">
+    <bean name="Story">
+        <var name="id" type="int"/>
+        <var name="text" type="string"/>
+    </bean>
+    <table name="TbStory" value="Story" mode="map" index="id" input="*@story.json" tags="tier=lazy#group=story#lazy_offset=true#lru=8"/>
+</module>

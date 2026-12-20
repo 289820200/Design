@@ -1,0 +1,8 @@
+{
+  "lubanVersion": "5.2.0",
+  "lubanCommit": "fc1d7ce7792393d9928869f610eb3584590c5ac9",
+  "targetFramework": "net10.0",
+  "codeTarget": "gf-cs-bin",
+  "dataTarget": "gf-bin",
+  "dataExporter": "gf-bin"
+}

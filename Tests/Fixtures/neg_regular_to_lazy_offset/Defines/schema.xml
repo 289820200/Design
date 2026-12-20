@@ -1,0 +1,9 @@
+<module name="">
+    <bean name="Story"><var name="id" type="int"/><var name="text" type="string"/></bean>
+    <bean name="GamePack">
+        <var name="id" type="int"/>
+        <var name="storyId" type="int#ref=TbStory"/>
+    </bean>
+    <table name="TbStory" value="Story" mode="map" index="id" input="*@story.json" tags="tier=lazy#group=story#lazy_offset=true#lru=8"/>
+    <table name="TbGamePack" value="GamePack" mode="map" index="id" input="*@game_pack.json" tags="tier=game"/>
+</module>

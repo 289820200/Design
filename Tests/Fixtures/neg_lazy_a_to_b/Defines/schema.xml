@@ -1,0 +1,9 @@
+<module name="">
+    <bean name="StoryA">
+        <var name="id" type="int"/>
+        <var name="otherId" type="int#ref=TbStoryB"/>
+    </bean>
+    <bean name="StoryB"><var name="id" type="int"/></bean>
+    <table name="TbStoryA" value="StoryA" mode="map" index="id" input="*@story_a.json" tags="tier=lazy#group=a"/>
+    <table name="TbStoryB" value="StoryB" mode="map" index="id" input="*@story_b.json" tags="tier=lazy#group=b"/>
+</module>

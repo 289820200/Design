@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Luban.Core">
+      <HintPath>..\LubanBin\Luban.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Luban.CSharp">
+      <HintPath>..\LubanBin\Luban.CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Luban.DataLoader.Builtin">
+      <HintPath>..\LubanBin\Luban.DataLoader.Builtin.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Luban.DataTarget.Builtin">
+      <HintPath>..\LubanBin\Luban.DataTarget.Builtin.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Luban.DataValidator.Builtin">
+      <HintPath>..\LubanBin\Luban.DataValidator.Builtin.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Scriban">
+      <HintPath>..\LubanBin\Scriban.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
