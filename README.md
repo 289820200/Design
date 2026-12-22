@@ -10,6 +10,8 @@
 
 不需要本机预装旧插件、`.cache`、`.out` 或上次编译的读回程序。`Tools/Luban` 源码 gitlink 可以不检出。
 
+插件 DLL / PDB / 插件 deps 由 `build_plugin.ps1` 从 `Tools/Luban.GameFramework` 源码生成，不入库。`Tools/LubanBin` 只保留锁定的官方 Luban 工具链。`build_plugin.ps1` 会在本地把 `Luban.GameFramework` 登记进 `Luban.deps.json`。
+
 ## 锁定
 
 - Luban `5.2.0+fc1d7ce7792393d9928869f610eb3584590c5ac9`

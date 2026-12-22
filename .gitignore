@@ -7,3 +7,9 @@ Tests/Readback/bin/
 Tests/Readback/obj/
 Tools/Luban.GameFramework/bin/
 Tools/Luban.GameFramework/obj/
+Tools/LubanBin/Luban.GameFramework.dll
+Tools/LubanBin/Luban.GameFramework.pdb
+Tools/LubanBin/Luban.GameFramework.deps.json
+Tools/Legacy/*.dll.old
+Tools/Legacy/*.pdb.old
+Tools/Legacy/*.deps.json.old
