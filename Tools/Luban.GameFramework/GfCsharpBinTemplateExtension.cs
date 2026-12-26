@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Luban.Defs;
 using Scriban.Runtime;
 
@@ -46,6 +47,11 @@ namespace Luban.GameFramework
         public static bool GfHasObjectRef(DefField field)
         {
             return !string.IsNullOrWhiteSpace(GfSchema.GetObjectRefTableName(field));
+        }
+
+        public static IReadOnlyList<string> GfOutgoingRefs(DefTable table)
+        {
+            return GfSchema.GetOutgoingObjectRefs(table);
         }
 
         public static string GfObjectRefTable(DefField field)

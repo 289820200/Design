@@ -1,11 +1,115 @@
+using System;
+using System.Collections.Generic;
+using GameFramework.Contracts.Config;
 using Luban;
 
 {{namespace_with_grace_begin __namespace}}
+public sealed class GfTableLoadSpec
+{
+    public string Name { get; }
+    public string DataFile { get; }
+    public string Tier { get; }
+    public string Group { get; }
+    public bool IsLazyOffset { get; }
+    public bool IsL10n { get; }
+    public string LanguageCode { get; }
+    public string KeyKind { get; }
+    public int LruCapacity { get; }
+    public IReadOnlyList<string> OutgoingRefs { get; }
+    public Func<ByteBuf, object> Deserialize { get; }
+    public Func<IConfigRandomAccessSource, ByteBuf, int, object> DeserializeLazyOffset { get; }
+    public Func<IConfigRandomAccessSource, object, int, object> CreateLazyWithSharedIndex { get; }
+    public Func<object, object> ExtractLazyIndex { get; }
+    public Action<{{__name}}, object> Assign { get; }
+    public Action<{{__name}}> Clear { get; }
+    public Action<{{__name}}> ResolveRef { get; }
+    public Action<{{__name}}, object> BindLazyContext { get; }
+
+    public GfTableLoadSpec(
+        string name,
+        string dataFile,
+        string tier,
+        string group,
+        bool isLazyOffset,
+        bool isL10n,
+        string languageCode,
+        string keyKind,
+        int lruCapacity,
+        IReadOnlyList<string> outgoingRefs,
+        Func<ByteBuf, object> deserialize,
+        Func<IConfigRandomAccessSource, ByteBuf, int, object> deserializeLazyOffset,
+        Func<IConfigRandomAccessSource, object, int, object> createLazyWithSharedIndex,
+        Func<object, object> extractLazyIndex,
+        Action<{{__name}}, object> assign,
+        Action<{{__name}}> clear,
+        Action<{{__name}}> resolveRef,
+        Action<{{__name}}, object> bindLazyContext)
+    {
+        Name = name;
+        DataFile = dataFile;
+        Tier = tier;
+        Group = group;
+        IsLazyOffset = isLazyOffset;
+        IsL10n = isL10n;
+        LanguageCode = languageCode;
+        KeyKind = keyKind;
+        LruCapacity = lruCapacity;
+        OutgoingRefs = outgoingRefs;
+        Deserialize = deserialize;
+        DeserializeLazyOffset = deserializeLazyOffset;
+        CreateLazyWithSharedIndex = createLazyWithSharedIndex;
+        ExtractLazyIndex = extractLazyIndex;
+        Assign = assign;
+        Clear = clear;
+        ResolveRef = resolveRef;
+        BindLazyContext = bindLazyContext;
+    }
+
+    public static readonly GfTableLoadSpec[] Tables = new GfTableLoadSpec[]
+    {
+{{~for table in __tables ~}}
+        new GfTableLoadSpec(
+            "{{table.name}}",
+            "{{table.output_data_file}}",
+            "{{gf_table_tier table}}",
+            "{{gf_table_group table}}",
+            {{if gf_is_lazy_offset table}}true{{else}}false{{end}},
+            {{if gf_is_l10n table}}true{{else}}false{{end}},
+            "{{gf_l10n_lang table}}",
+            "{{gf_key_kind table}}",
+            {{gf_lru_capacity table}},
+            new string[] { {{~for dep in (gf_outgoing_refs table) ~}}"{{dep}}", {{~end~}} },
+{{~if gf_is_lazy_offset table ~}}
+            null,
+            (source, indexBuf, maxRecordBytes) => new {{table.full_name}}(source, indexBuf, maxRecordBytes),
+            (source, sharedIndex, maxRecordBytes) => new {{table.full_name}}(source, sharedIndex, maxRecordBytes),
+            instance => (({{table.full_name}})instance).SharedIndex,
+{{~else~}}
+            buf => new {{table.full_name}}(buf),
+            null,
+            null,
+            null,
+{{~end~}}
+            (tables, instance) => tables.{{format_property_name __code_style table.name}} = ({{table.full_name}})instance,
+            tables => tables.{{format_property_name __code_style table.name}} = null,
+{{~if gf_is_lazy_offset table ~}}
+            null,
+            (tables, instance) => (({{table.full_name}})instance).BindTables(tables)),
+{{~else~}}
+            tables => tables.{{format_property_name __code_style table.name}}?.ResolveRef(tables),
+            null),
+{{~end~}}
+{{~end~}}
+    };
+}
+
 public partial class {{__name}}
 {
     {{~for table in __tables ~}}
-    public {{table.full_name}} {{format_property_name __code_style table.name}} {get; private set; }
+    public {{table.full_name}} {{format_property_name __code_style table.name}} { get; set; }
     {{~end~}}
+
+    public static IReadOnlyList<GfTableLoadSpec> TableSpecs => GfTableLoadSpec.Tables;
 
     public {{__name}}()
     {
@@ -29,41 +133,5 @@ public partial class {{__name}}
         {{~end~}}
         {{~end~}}
     }
-}
-
-public static class GfTableLoadSpec
-{
-    public readonly struct Entry
-    {
-        public readonly string Name;
-        public readonly string DataFile;
-        public readonly string Tier;
-        public readonly string Group;
-        public readonly bool LazyOffset;
-        public readonly int Lru;
-        public readonly string KeyKind;
-        public readonly bool L10n;
-        public readonly string Lang;
-
-        public Entry(string name, string dataFile, string tier, string group, bool lazyOffset, int lru, string keyKind, bool l10n, string lang)
-        {
-            Name = name;
-            DataFile = dataFile;
-            Tier = tier;
-            Group = group;
-            LazyOffset = lazyOffset;
-            Lru = lru;
-            KeyKind = keyKind;
-            L10n = l10n;
-            Lang = lang;
-        }
-    }
-
-    public static readonly Entry[] Tables = new Entry[]
-    {
-        {{~for table in __tables ~}}
-        new Entry("{{table.name}}", "{{table.output_data_file}}", "{{gf_table_tier table}}", "{{gf_table_group table}}", {{if gf_is_lazy_offset table}}true{{else}}false{{end}}, {{gf_lru_capacity table}}, "{{gf_key_kind table}}", {{if gf_is_l10n table}}true{{else}}false{{end}}, "{{gf_l10n_lang table}}"),
-        {{~end~}}
-    };
 }
 {{namespace_with_grace_end __namespace}}

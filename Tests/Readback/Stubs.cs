@@ -1,16 +1,22 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
+using GameFramework.Contracts.Config;
 
-namespace Game.Config
+namespace GameFramework.Contracts.Config
 {
     /// <summary>
     /// Design 读回用的只读随机访问桩，对应方案中的配置随机读契约。
     /// </summary>
-    public interface IConfigRandomAccessSource
+    public interface IConfigRandomAccessSource : IDisposable
     {
+        long Length { get; }
         void ReadAt(long offset, byte[] buffer, int bufferOffset, int count);
     }
+}
 
+namespace Game.Config
+{
     /// <summary>
     /// Design 读回用的固定容量缓存桩。
     /// </summary>
@@ -24,6 +30,8 @@ namespace Game.Config
         {
             _capacity = capacity;
         }
+
+        public int Count => _map.Count;
 
         public bool TryGet(TKey key, out TValue value)
         {
@@ -60,9 +68,15 @@ namespace Game.Config
             _bytes = File.ReadAllBytes(path);
         }
 
+        public long Length => _bytes.Length;
+
         public void ReadAt(long offset, byte[] buffer, int bufferOffset, int count)
         {
-            System.Buffer.BlockCopy(_bytes, (int)offset, buffer, bufferOffset, count);
+            Buffer.BlockCopy(_bytes, (int)offset, buffer, bufferOffset, count);
+        }
+
+        public void Dispose()
+        {
         }
     }
 }

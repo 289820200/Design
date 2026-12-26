@@ -148,6 +148,83 @@ namespace Luban.GameFramework
             return false;
         }
 
+        public static IReadOnlyList<string> GetOutgoingObjectRefs(DefTable table)
+        {
+            var result = new List<string>();
+            if (table?.ValueTType?.DefBean == null)
+            {
+                return result;
+            }
+
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            var visited = new HashSet<DefBean>();
+            CollectBeanOutgoingRefs(table.ValueTType.DefBean, result, seen, visited);
+            return result;
+        }
+
+        private static void CollectBeanOutgoingRefs(
+            DefBean bean,
+            List<string> result,
+            HashSet<string> seen,
+            HashSet<DefBean> visited)
+        {
+            if (bean == null || !visited.Add(bean))
+            {
+                return;
+            }
+
+            foreach (DefField field in bean.HierarchyExportFields)
+            {
+                CollectTypeOutgoingRefs(field, field.CType, result, seen, visited);
+            }
+
+            foreach (DefBean child in bean.HierarchyNotAbstractChildren)
+            {
+                CollectBeanOutgoingRefs(child, result, seen, visited);
+            }
+        }
+
+        private static void CollectTypeOutgoingRefs(
+            DefField field,
+            TType type,
+            List<string> result,
+            HashSet<string> seen,
+            HashSet<DefBean> visited)
+        {
+            if (type == null)
+            {
+                return;
+            }
+
+            string objectRef = field != null ? GetObjectRefTableName(field) : FindRefTableName(type);
+            if (!string.IsNullOrWhiteSpace(objectRef) && seen.Add(objectRef))
+            {
+                result.Add(objectRef);
+            }
+
+            if (type is TBean bean)
+            {
+                CollectBeanOutgoingRefs(bean.DefBean, result, seen, visited);
+            }
+            else if (type is TArray array)
+            {
+                CollectTypeOutgoingRefs(null, array.ElementType, result, seen, visited);
+            }
+            else if (type is TList list)
+            {
+                CollectTypeOutgoingRefs(null, list.ElementType, result, seen, visited);
+            }
+            else if (type is TSet set)
+            {
+                CollectTypeOutgoingRefs(null, set.ElementType, result, seen, visited);
+            }
+            else if (type is TMap map)
+            {
+                CollectTypeOutgoingRefs(null, map.KeyType, result, seen, visited);
+                CollectTypeOutgoingRefs(null, map.ValueType, result, seen, visited);
+            }
+        }
+
         public static Dictionary<string, DefTable> IndexTables(IReadOnlyList<DefTable> tables)
         {
             var map = new Dictionary<string, DefTable>(StringComparer.Ordinal);
@@ -280,7 +357,7 @@ namespace Luban.GameFramework
                 return;
             }
 
-            string objectRef = field != null ? GetObjectRefTableName(field) : FindRefTableName(type);
+            string objectRef = FindRefTableName(type);
             string validateRef = field != null ? GetValidateTableName(field) : FindTagTableName(type, "gf_validate");
             if (!string.IsNullOrWhiteSpace(objectRef) && !string.IsNullOrWhiteSpace(validateRef))
             {

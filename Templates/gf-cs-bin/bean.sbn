@@ -27,7 +27,7 @@ func generate_resolve_field_ref
         else
             ret (get_ref_name field) + ' = tables.' + tableName + '?.GetOrDefault(' + fieldName + ');'
         end
-    else if can_generate_collection_ref field
+    else if (can_generate_collection_ref field) && (gf_has_object_ref field)
         collection_ref_table = get_collection_ref_table field
         tableName = format_property_name __code_style collection_ref_table.name
         if field.ctype.type_name == 'list' || field.ctype.type_name == 'set'
@@ -100,7 +100,7 @@ public {{class_modifier __bean}} partial class {{__name}} : {{if parent_def_type
     public readonly {{declaring_type_name field.ctype}} {{format_property_name __code_style field.name}};
     {{~if (can_generate_ref field) && (gf_has_object_ref field)~}}
     public {{declaring_type_name (get_ref_type field)}} {{get_ref_name field}};
-    {{~else if can_generate_collection_ref field~}}
+    {{~else if (can_generate_collection_ref field) && (gf_has_object_ref field)~}}
     public {{declaring_collection_ref_name field.ctype}} {{get_ref_name field}};
     {{~end~}}
    {{~end~}}

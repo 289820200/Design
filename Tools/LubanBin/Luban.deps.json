@@ -31,7 +31,8 @@
           "Luban.Rust": "1.0.0",
           "Luban.Schema.Builtin": "1.0.0",
           "Luban.Typescript": "1.0.0",
-          "YamlDotNet.NetCore": "1.0.0"
+          "YamlDotNet.NetCore": "1.0.0",
+          "Luban.GameFramework": "1.0.0"
         },
         "runtime": {
           "Luban.dll": {}
@@ -406,6 +407,14 @@
             "fileVersion": "1.0.0.0"
           }
         }
+      },
+      "Luban.GameFramework/1.0.0": {
+        "runtime": {
+          "Luban.GameFramework.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -605,6 +614,11 @@
       "sha512": ""
     },
     "Luban.Typescript/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Luban.GameFramework/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
