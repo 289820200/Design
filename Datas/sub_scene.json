@@ -1,0 +1,13 @@
+[
+  {
+    "id": 10001,
+    "subSceneType": "Showcase",
+    "assetAddress": "",
+    "configGroups": [],
+    "loadingStyle": "Fade",
+    "defaultBgmId": 0,
+    "baseViewId": "",
+    "preloadViewIds": [],
+    "closeAllExemptIds": []
+  }
+]

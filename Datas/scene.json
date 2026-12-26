@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1001,
+    "sceneType": "Login",
+    "assetAddress": "",
+    "configGroups": [],
+    "loadingStyle": "None",
+    "unloadPoolKeys": [],
+    "defaultBgmId": 0,
+    "loadingTipGroup": "",
+    "baseViewId": "",
+    "preloadViewIds": [],
+    "closeAllExemptIds": []
+  },
+  {
+    "id": 2001,
+    "sceneType": "Lobby",
+    "assetAddress": "Assets/Scenes/SampleScene.unity",
+    "configGroups": [],
+    "loadingStyle": "ProgressBar",
+    "unloadPoolKeys": [],
+    "defaultBgmId": 0,
+    "loadingTipGroup": "",
+    "baseViewId": "",
+    "preloadViewIds": [],
+    "closeAllExemptIds": []
+  }
+]

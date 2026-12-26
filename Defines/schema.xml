@@ -5,6 +5,26 @@
         <var name="Epic" value="2" comment="史诗"/>
     </enum>
 
+    <enum name="SceneType" comment="主场景类型">
+        <var name="Default" value="0" comment="通用默认主场景"/>
+        <var name="Login" value="1" comment="登录/选服"/>
+        <var name="Lobby" value="2" comment="主城/大厅"/>
+        <var name="Battle" value="3" comment="战斗/关卡"/>
+        <var name="Story" value="4" comment="剧情/过场"/>
+    </enum>
+
+    <enum name="SubSceneType" comment="依附子场景类型">
+        <var name="Default" value="0" comment="通用默认子场景"/>
+        <var name="Showcase" value="1" comment="展示/换装/抽卡子场景"/>
+        <var name="MiniGame" value="2" comment="局部小玩法子场景"/>
+    </enum>
+
+    <enum name="SceneLoadingStyle" comment="场景切换 Loading 样式">
+        <var name="None" value="0" comment="无遮罩"/>
+        <var name="Fade" value="1" comment="淡入淡出"/>
+        <var name="ProgressBar" value="2" comment="进度条"/>
+    </enum>
+
     <bean name="GlobalConfig" comment="全局核心配置">
         <var name="configVersion" type="int" comment="配置版本号"/>
         <var name="defaultLanguage" type="string" comment="默认语言代码"/>
@@ -17,6 +37,34 @@
         <var name="maxStack" type="int" comment="最大堆叠数"/>
     </bean>
 
+    <bean name="SceneConfig" comment="主场景配置">
+        <var name="id" type="int" comment="主场景 ID"/>
+        <var name="sceneType" type="SceneType" comment="主场景类型"/>
+        <var name="assetAddress" type="string" comment="主场景 .unity 资源地址（纯 UI 场景可为空）"/>
+        <var name="configGroups" type="list,string" comment="进入前需加载的 Luban 配置分组"/>
+        <var name="loadingStyle" type="SceneLoadingStyle" comment="过渡 Loading 样式"/>
+        <var name="unloadPoolKeys" type="list,int" comment="离场时需释放的 AssetPoolKey"/>
+        <var name="defaultBgmId" type="int" comment="默认 BGM ID（0 表示不切换）"/>
+        <var name="loadingTipGroup" type="string" comment="Loading 提示文案分组 Key"/>
+        <var name="baseViewId" type="string" comment="场景主界面（Base/HUD）UIViewId（空表示无主界面）"/>
+        <var name="preloadViewIds" type="list,string" comment="进入场景时可选预加载的界面 ID 列表"/>
+        <var name="closeAllExemptIds" type="list,string" comment="切入场景时 CloseAll 豁免的界面 ID 列表"/>
+    </bean>
+
+    <bean name="SubSceneConfig" comment="依附子场景配置">
+        <var name="id" type="int" comment="子场景 ID"/>
+        <var name="subSceneType" type="SubSceneType" comment="子场景类型"/>
+        <var name="assetAddress" type="string" comment="子场景 .unity 资源地址（纯 UI 子场景可为空）"/>
+        <var name="configGroups" type="list,string" comment="进入前需加载的 Luban 配置分组"/>
+        <var name="loadingStyle" type="SceneLoadingStyle" comment="过渡 Loading 样式"/>
+        <var name="defaultBgmId" type="int" comment="默认 BGM ID（0 表示沿用主场景 BGM）"/>
+        <var name="baseViewId" type="string" comment="子场景主界面（Base/HUD）UIViewId（空表示沿用主场景主界面）"/>
+        <var name="preloadViewIds" type="list,string" comment="进入子场景时可选预加载的界面 ID 列表"/>
+        <var name="closeAllExemptIds" type="list,string" comment="切入子场景时 CloseAll 豁免的界面 ID 列表"/>
+    </bean>
+
     <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="global_config.json" tags="tier=core" comment="全局核心配置表"/>
     <table name="TbItem" value="ItemConfig" mode="map" index="id" input="*@item.json" tags="tier=game" comment="道具表"/>
+    <table name="TbScene" value="SceneConfig" mode="map" index="id" input="*@scene.json" tags="tier=core" comment="主场景表"/>
+    <table name="TbSubScene" value="SubSceneConfig" mode="map" index="id" input="*@sub_scene.json" tags="tier=core" comment="依附子场景表"/>
 </module>
