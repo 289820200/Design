@@ -25,6 +25,13 @@
         <var name="ProgressBar" value="2" comment="进度条"/>
     </enum>
 
+    <enum name="AudioKind" comment="音频业务类别">
+        <var name="Bgm" value="0" comment="背景音乐"/>
+        <var name="Ui" value="1" comment="UI 音效"/>
+        <var name="Sfx" value="2" comment="场景/战斗音效"/>
+        <var name="Voice" value="3" comment="语音"/>
+    </enum>
+
     <bean name="GlobalConfig" comment="全局核心配置">
         <var name="configVersion" type="int" comment="配置版本号"/>
         <var name="defaultLanguage" type="string" comment="默认语言代码"/>
@@ -62,6 +69,19 @@
         <var name="preloadViewIds" type="list,string" comment="进入子场景时可选预加载的界面 ID 列表"/>
         <var name="closeAllExemptIds" type="list,string" comment="切入子场景时 CloseAll 豁免的界面 ID 列表"/>
     </bean>
+
+    <bean name="AudioConfig" comment="音频配置">
+        <var name="id" type="int" comment="音频 ID"/>
+        <var name="assetAddress" type="string" comment="音频资源地址（交给 IAudioService 的 soundName）"/>
+        <var name="kind" type="AudioKind" comment="业务类别，决定走哪条播放 API"/>
+        <var name="mixGroup" type="string" comment="混音分组（空则按类别使用 BGM/UI/SFX）"/>
+        <var name="volume" type="float" comment="音量覆盖（0 表示使用声音类型音量）"/>
+        <var name="pitch" type="float" comment="音调"/>
+        <var name="priority" type="int" comment="播放优先级"/>
+        <var name="loop" type="bool" comment="是否循环（BGM 固定循环）"/>
+        <var name="is3D" type="bool" comment="是否默认按 3D 播放"/>
+        <var name="maxDistance" type="float" comment="3D 最大距离（0 表示 500）"/>
+    </bean>
     <bean name="L10nZhCn" comment="简体中文词条">
         <var name="key" type="string" comment="词条 Key"/>
         <var name="text" alias="zh-CN" type="string" comment="译文"/>
@@ -87,6 +107,7 @@
     <table name="TbItem" value="ItemConfig" mode="map" index="id" input="*@item.json" tags="tier=game" comment="道具表"/>
     <table name="TbScene" value="SceneConfig" mode="map" index="id" input="*@scene.json" tags="tier=core" comment="主场景表"/>
     <table name="TbSubScene" value="SubSceneConfig" mode="map" index="id" input="*@sub_scene.json" tags="tier=core" comment="依附子场景表"/>
+    <table name="TbAudio" value="AudioConfig" mode="map" index="id" input="*@audio.json" tags="tier=core" comment="音频表"/>
     <table name="TbL10nZhCn" value="L10nZhCn" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=zh-CN" comment="简体中文语种表"/>
     <table name="TbL10nZhTw" value="L10nZhTw" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=zh-TW" comment="繁体中文语种表"/>
     <table name="TbL10nEn" value="L10nEn" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=en" comment="英语语种表"/>

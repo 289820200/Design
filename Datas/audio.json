@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1001,
+    "assetAddress": "login_bgm",
+    "kind": "Bgm",
+    "mixGroup": "BGM",
+    "volume": 0,
+    "pitch": 1,
+    "priority": 0,
+    "loop": true,
+    "is3D": false,
+    "maxDistance": 500
+  },
+  {
+    "id": 2001,
+    "assetAddress": "lobby_bgm",
+    "kind": "Bgm",
+    "mixGroup": "BGM",
+    "volume": 0,
+    "pitch": 1,
+    "priority": 0,
+    "loop": true,
+    "is3D": false,
+    "maxDistance": 500
+  },
+  {
+    "id": 3001,
+    "assetAddress": "ui_click",
+    "kind": "Ui",
+    "mixGroup": "UI",
+    "volume": 0,
+    "pitch": 1,
+    "priority": 0,
+    "loop": false,
+    "is3D": false,
+    "maxDistance": 500
+  }
+]
