@@ -42,6 +42,7 @@
 - `tier=lazy#group=<name>`
 - `lazy_offset=true#lru=<正整数>`
 - `l10n=true#lang=<code>`
+- 运行时语种表源数据是 `Datas/l10n.json` 宽表。各语种表都读这份 JSON，用字段 `alias` 取对应语种列。
 - 对象引用：Luban `ref`
 - 仅校验：字段 `tags="gf_validate=<表名>"`
 

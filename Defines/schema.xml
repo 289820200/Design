@@ -62,9 +62,35 @@
         <var name="preloadViewIds" type="list,string" comment="进入子场景时可选预加载的界面 ID 列表"/>
         <var name="closeAllExemptIds" type="list,string" comment="切入子场景时 CloseAll 豁免的界面 ID 列表"/>
     </bean>
+    <bean name="L10nZhCn" comment="简体中文词条">
+        <var name="key" type="string" comment="词条 Key"/>
+        <var name="text" alias="zh-CN" type="string" comment="译文"/>
+    </bean>
+    <bean name="L10nZhTw" comment="繁体中文词条">
+        <var name="key" type="string" comment="词条 Key"/>
+        <var name="text" alias="zh-TW" type="string" comment="译文"/>
+    </bean>
+    <bean name="L10nEn" comment="英语词条">
+        <var name="key" type="string" comment="词条 Key"/>
+        <var name="text" alias="en" type="string" comment="译文"/>
+    </bean>
+    <bean name="L10nJa" comment="日语词条">
+        <var name="key" type="string" comment="词条 Key"/>
+        <var name="text" alias="ja" type="string" comment="译文"/>
+    </bean>
+    <bean name="L10nKo" comment="韩语词条">
+        <var name="key" type="string" comment="词条 Key"/>
+        <var name="text" alias="ko" type="string" comment="译文"/>
+    </bean>
 
     <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="global_config.json" tags="tier=core" comment="全局核心配置表"/>
     <table name="TbItem" value="ItemConfig" mode="map" index="id" input="*@item.json" tags="tier=game" comment="道具表"/>
     <table name="TbScene" value="SceneConfig" mode="map" index="id" input="*@scene.json" tags="tier=core" comment="主场景表"/>
     <table name="TbSubScene" value="SubSceneConfig" mode="map" index="id" input="*@sub_scene.json" tags="tier=core" comment="依附子场景表"/>
+    <table name="TbL10nZhCn" value="L10nZhCn" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=zh-CN" comment="简体中文语种表"/>
+    <table name="TbL10nZhTw" value="L10nZhTw" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=zh-TW" comment="繁体中文语种表"/>
+    <table name="TbL10nEn" value="L10nEn" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=en" comment="英语语种表"/>
+    <table name="TbL10nJa" value="L10nJa" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=ja" comment="日语语种表"/>
+    <table name="TbL10nKo" value="L10nKo" mode="map" index="key" input="*@l10n.json" tags="l10n=true#lang=ko" comment="韩语语种表"/>
+
 </module>

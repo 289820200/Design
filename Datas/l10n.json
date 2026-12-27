@@ -1,0 +1,122 @@
+[
+  {
+    "key": "ui.login.title",
+    "zh-CN": "登录",
+    "zh-TW": "登入",
+    "en": "Login",
+    "ja": "ログイン",
+    "ko": "로그인"
+  },
+  {
+    "key": "ui.login.submit",
+    "zh-CN": "进入游戏",
+    "zh-TW": "進入遊戲",
+    "en": "Enter Game",
+    "ja": "ゲーム開始",
+    "ko": "게임 시작"
+  },
+  {
+    "key": "ui.login.logging_in",
+    "zh-CN": "登录中...",
+    "zh-TW": "登入中...",
+    "en": "Signing in...",
+    "ja": "ログイン中...",
+    "ko": "로그인 중..."
+  },
+  {
+    "key": "ui.login.cancelled",
+    "zh-CN": "登录已取消",
+    "zh-TW": "登入已取消",
+    "en": "Login cancelled",
+    "ja": "ログインがキャンセルされました",
+    "ko": "로그인이 취소되었습니다"
+  },
+  {
+    "key": "ui.login.failed",
+    "zh-CN": "登录失败",
+    "zh-TW": "登入失敗",
+    "en": "Login failed",
+    "ja": "ログインに失敗しました",
+    "ko": "로그인 실패"
+  },
+  {
+    "key": "ui.login.server_list",
+    "zh-CN": "选择服务器",
+    "zh-TW": "選擇伺服器",
+    "en": "Select Server",
+    "ja": "サーバー選択",
+    "ko": "서버 선택"
+  },
+  {
+    "key": "ui.login.server.prod_1",
+    "zh-CN": "正式服-1",
+    "zh-TW": "正式服-1",
+    "en": "Live-1",
+    "ja": "本番サーバー-1",
+    "ko": "정식 서버-1"
+  },
+  {
+    "key": "ui.login.server.prod_2",
+    "zh-CN": "正式服-2",
+    "zh-TW": "正式服-2",
+    "en": "Live-2",
+    "ja": "本番サーバー-2",
+    "ko": "정식 서버-2"
+  },
+  {
+    "key": "ui.login.server.test",
+    "zh-CN": "测试服",
+    "zh-TW": "測試服",
+    "en": "Test",
+    "ja": "テストサーバー",
+    "ko": "테스트 서버"
+  },
+  {
+    "key": "ui.login.server.fake_alpha",
+    "zh-CN": "假服-Alpha",
+    "zh-TW": "測試服-Alpha",
+    "en": "Fake-Alpha",
+    "ja": "仮サーバー-Alpha",
+    "ko": "가상 서버-Alpha"
+  },
+  {
+    "key": "ui.login.server.fake_beta",
+    "zh-CN": "假服-Beta",
+    "zh-TW": "測試服-Beta",
+    "en": "Fake-Beta",
+    "ja": "仮サーバー-Beta",
+    "ko": "가상 서버-Beta"
+  },
+  {
+    "key": "ui.sample.title",
+    "zh-CN": "示例",
+    "zh-TW": "範例",
+    "en": "Sample",
+    "ja": "サンプル",
+    "ko": "샘플"
+  },
+  {
+    "key": "ui.common.close",
+    "zh-CN": "关闭",
+    "zh-TW": "關閉",
+    "en": "Close",
+    "ja": "閉じる",
+    "ko": "닫기"
+  },
+  {
+    "key": "item.1001.name",
+    "zh-CN": "治疗药水",
+    "zh-TW": "治療藥水",
+    "en": "Healing Potion",
+    "ja": "回復ポーション",
+    "ko": "치유 물약"
+  },
+  {
+    "key": "item.1002.name",
+    "zh-CN": "史诗宝箱",
+    "zh-TW": "史詩寶箱",
+    "en": "Epic Chest",
+    "ja": "エピック宝箱",
+    "ko": "에픽 보물상자"
+  }
+]
